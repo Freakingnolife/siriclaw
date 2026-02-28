@@ -1,4 +1,5 @@
 .env
+.session_map.json
 __pycache__/
 *.pyc
 *.pyo

@@ -30,6 +30,40 @@ logger = logging.getLogger("openclaw-voice-gateway")
 SERVICE_NAME = "openclaw-voice-gateway"
 DEFAULT_PORT = 8877
 
+# Session rotation: maps stable alias (e.g. "siri-main") → active session ID
+# Persisted to disk so resets survive server restarts
+SESSION_MAP_PATH = os.path.join(os.path.dirname(__file__), ".session_map.json")
+RESET_PHRASES = {"reset session", "reset context", "new session", "clear context", "start over"}
+
+
+def _load_session_map() -> dict[str, str]:
+    try:
+        with open(SESSION_MAP_PATH) as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def _save_session_map(m: dict[str, str]) -> None:
+    with open(SESSION_MAP_PATH, "w") as f:
+        json.dump(m, f)
+
+
+def resolve_session_id(alias: str) -> str:
+    """Return the active session ID for a given alias."""
+    m = _load_session_map()
+    return m.get(alias, alias)
+
+
+def rotate_session_id(alias: str) -> str:
+    """Generate a new session ID for the alias, persist it, return the new ID."""
+    new_id = f"{alias}-{int(time.time())}"
+    m = _load_session_map()
+    m[alias] = new_id
+    _save_session_map(m)
+    logger.info("session_rotated alias=%s new_id=%s", alias, new_id)
+    return new_id
+
 
 class ConfigurationError(RuntimeError):
     """Raised when required runtime configuration is missing."""
@@ -442,10 +476,23 @@ def create_app(
                 trace_id,
             )
 
+        # Check for reset command
+        normalized = req.text.strip().lower().rstrip(".")
+        if normalized in RESET_PHRASES:
+            rotate_session_id(req.session_id)
+            return ChatResponse(
+                reply="Done! Fresh session started. What's on your mind?",
+                session_id=req.session_id,
+                trace_id=trace_id,
+            )
+
+        # Resolve alias → active session ID
+        active_session_id = resolve_session_id(req.session_id)
+
         try:
             reply = await voice_gateway.send_chat(
                 req.text.strip(),
-                req.session_id,
+                active_session_id,
                 req.client,
                 trace_id,
             )
