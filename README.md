@@ -2,7 +2,7 @@
 
 **Talk to your OpenClaw AI assistant using Siri — anywhere, on your iPhone.**
 
-SiriClaw bridges iOS Siri Shortcuts to your [OpenClaw](https://openclaw.ai) gateway via a lightweight FastAPI server. Unlike HomePod-based solutions, this works globally — not just on your home network.
+SiriClaw bridges iOS Siri Shortcuts to your [OpenClaw](https://openclaw.ai) gateway via a lightweight FastAPI server. Works globally — not just on your home network.
 
 ```
 "Hey Siri, ask SiriClaw..." 
