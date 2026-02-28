@@ -5,7 +5,7 @@
 SiriClaw bridges iOS Siri Shortcuts to your [OpenClaw](https://openclaw.ai) gateway via a lightweight FastAPI server. Unlike HomePod-based solutions, this works globally — not just on your home network.
 
 ```
-"Hey Siri, ask Markus..." 
+"Hey Siri, ask SiriClaw..." 
     ↓
 iOS Shortcut (Speech-to-text via Siri)
     ↓
@@ -118,7 +118,7 @@ launchctl load ~/Library/LaunchAgents/com.siriclaw.plist
 ## iOS Shortcut Setup
 
 1. Open **Shortcuts** app on iPhone
-2. Create a new shortcut named **"Ask Markus"** (or whatever wake phrase you want)
+2. Create a new shortcut named **"Ask SiriClaw"** (or whatever wake phrase you want)
 3. Add these actions:
 
 | Step | Action | Config |
@@ -137,7 +137,7 @@ launchctl load ~/Library/LaunchAgents/com.siriclaw.plist
 | 10 | (end repeat) | |
 
 4. Enable **Allow Running When Locked** in Shortcut privacy settings
-5. Say **"Hey Siri, Ask Markus"** 🎉
+5. Say **"Hey Siri, Ask SiriClaw"** 🎉
 
 ---
 
@@ -174,7 +174,6 @@ Returns gateway connectivity status.
 
 Built by [@marcus_liangzhu](https://github.com/marcusliangzhu) — independently reinvented in one night 💀🍫
 
-Inspired by [ClawPod](https://github.com/algal/clawpod) (HomePod variant).
 
 ---
 
